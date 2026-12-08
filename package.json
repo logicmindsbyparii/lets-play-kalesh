@@ -1,0 +1,20 @@
+{
+  "name": "kalesh",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KALESH – premium 3D teaser website with early-access signup and admin dashboard",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c red,white \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "create-admin": "npm run create-admin --prefix server",
+    "deploy:build": "npm install --prefix server --omit=dev && npm install --prefix client --include=dev && npm run build --prefix client"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
