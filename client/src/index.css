@@ -39,8 +39,10 @@
     letter-spacing: 0.01em;
     font-kerning: normal;
   }
+  /* Crisp offset only: a blurred text-shadow on 100px+ headings is very expensive for the
+     GPU to rasterise and caused visible scroll hitches when sections first came on screen. */
   .display-shadow {
-    text-shadow: 0 0.055em 0 rgba(0, 0, 0, 0.28), 0 0.14em 0.28em rgba(0, 0, 0, 0.22);
+    text-shadow: 0 0.06em 0 rgba(0, 0, 0, 0.3);
   }
   .text-outline {
     color: transparent;

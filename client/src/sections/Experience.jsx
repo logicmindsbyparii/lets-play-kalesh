@@ -104,7 +104,7 @@ export default function Experience() {
           ))}
           <article
             data-panel
-            className="flex min-h-[30svh] flex-col justify-between gap-10 rounded-[2rem] bg-white p-7 text-kblack shadow-[0_40px_100px_-30px_rgba(0,0,0,0.6)] sm:p-10 lg:landscape:h-[48svh] lg:landscape:w-[44vw] lg:landscape:p-12"
+            className="flex min-h-[30svh] flex-col justify-between gap-10 rounded-[2rem] bg-white p-7 text-kblack shadow-[0_20px_44px_-16px_rgba(0,0,0,0.5)] sm:p-10 lg:landscape:h-[48svh] lg:landscape:w-[44vw] lg:landscape:p-12"
           >
             <span className="eyebrow text-kred">The final word</span>
             <p className="font-display text-[clamp(2.1rem,4.6vw,4.6rem)] uppercase">

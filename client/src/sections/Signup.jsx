@@ -118,7 +118,7 @@ export default function Signup() {
         </div>
 
         <div data-reveal="scale" className="relative">
-          <div className="relative overflow-hidden rounded-[2rem] bg-white p-6 text-kblack shadow-[0_50px_120px_-30px_rgba(0,0,0,0.9)] sm:p-10">
+          <div className="relative overflow-hidden rounded-[2rem] bg-white p-6 text-kblack shadow-[0_24px_48px_-16px_rgba(0,0,0,0.8)] sm:p-10">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-kred" aria-hidden="true" />
             <AnimatePresence mode="wait" initial={false}>
               {status === 'success' ? (

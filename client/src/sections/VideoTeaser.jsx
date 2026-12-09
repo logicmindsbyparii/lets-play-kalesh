@@ -125,7 +125,7 @@ export default function VideoTeaser() {
         <p data-reveal="fade" className="eyebrow mb-6 text-center">Official teaser</p>
         <div
           data-frame
-          className="relative aspect-video w-full overflow-hidden rounded-3xl bg-kblack shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-white/10 will-change-transform"
+          className="relative aspect-video w-full overflow-hidden rounded-3xl bg-kblack shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] ring-1 ring-white/10 will-change-transform"
         >
           {VIDEO.src ? <Player /> : <Placeholder />}
           <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/20 to-black/40 p-6">

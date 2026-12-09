@@ -33,8 +33,8 @@ export default function CTAButton({ children, onClick, variant = 'light', type =
 
   const styles =
     variant === 'red'
-      ? 'bg-kred text-white shadow-[0_14px_40px_-10px_rgba(227,18,27,0.75)] hover:shadow-[0_18px_50px_-8px_rgba(227,18,27,0.9)]'
-      : 'bg-white text-kblack shadow-[0_14px_40px_-12px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)]';
+      ? 'bg-kred text-white shadow-[0_10px_24px_-8px_rgba(227,18,27,0.75)] hover:shadow-[0_12px_30px_-8px_rgba(227,18,27,0.9)]'
+      : 'bg-white text-kblack shadow-[0_10px_24px_-10px_rgba(0,0,0,0.6)] hover:shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7)]';
 
   return (
     <button
