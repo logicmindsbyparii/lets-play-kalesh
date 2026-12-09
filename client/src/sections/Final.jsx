@@ -31,14 +31,14 @@ export default function Final() {
         <div className="h-[70vmin] w-[70vmin] rounded-full bg-[radial-gradient(circle,rgba(0,0,0,0.35),transparent_65%)]" />
       </div>
       <div className="relative mx-auto max-w-3xl text-center">
-        <h2 id="final-title" data-reveal="chars" className="font-display text-[clamp(2.6rem,7vw,6.75rem)] uppercase display-shadow">
+        <h2 id="final-title" data-reveal="chars" className="font-display text-[clamp(2.6rem,7vw,6.75rem)] uppercase display-shadow landscape:mx-auto landscape:max-w-[56svh] landscape:text-[clamp(1.5rem,min(7vw,7.5svh),6.75rem)]">
           Something big is coming.
         </h2>
-        <p data-reveal="fade" className="mt-6 text-xl font-extrabold sm:text-2xl">Are you ready?</p>
-        <p data-reveal="lines" className="mt-3 font-display text-[clamp(1.4rem,3vw,2.4rem)] uppercase text-white/90">
+        <p data-reveal="fade" className="mt-6 text-xl font-extrabold sm:text-2xl [@media(orientation:landscape)_and_(max-height:500px)]:mt-2 [@media(orientation:landscape)_and_(max-height:500px)]:text-base">Are you ready?</p>
+        <p data-reveal="lines" className="mt-3 font-display text-[clamp(1.4rem,3vw,2.4rem)] uppercase text-white/90 landscape:text-[clamp(1rem,min(3vw,4svh),2.4rem)]">
           One deck. Endless Kalesh.
         </p>
-        <div data-reveal="scale" className="mt-10 flex flex-col items-center gap-4">
+        <div data-reveal="scale" className="mt-10 flex flex-col items-center gap-4 [@media(orientation:landscape)_and_(max-height:500px)]:mt-4 [@media(orientation:landscape)_and_(max-height:500px)]:gap-2">
           <CTAButton onClick={() => scrollToId('signup')}>Get Early Access</CTAButton>
           <p className="eyebrow flex items-center gap-2.5 text-white">
             <span className="h-2 w-2 rounded-full bg-white animate-blink" aria-hidden="true" />
