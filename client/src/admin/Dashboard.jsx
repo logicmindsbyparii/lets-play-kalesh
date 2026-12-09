@@ -133,7 +133,7 @@ export default function Dashboard({ email, onLogout }) {
           <Stat label="Last 7 days" value={stats?.last7Days} />
         </section>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="mt-8 grid gap-6 xl:grid-cols-[1fr_320px]">
           <section className="min-w-0 rounded-3xl bg-white/[0.04] ring-1 ring-white/10" aria-label="Registration table">
             <div className="flex flex-col gap-3 border-b border-white/10 p-5 sm:flex-row sm:items-center sm:justify-between">
               <label className="relative block w-full sm:max-w-sm">
@@ -151,7 +151,7 @@ export default function Dashboard({ email, onLogout }) {
               </p>
             </div>
             {/* Phones: one card per registration (no sideways scrolling) */}
-            <ul data-mobile-list className={`divide-y divide-white/5 md:hidden ${loading ? 'opacity-50' : ''}`}>
+            <ul data-mobile-list className={`divide-y divide-white/5 lg:hidden ${loading ? 'opacity-50' : ''}`}>
               {list.items.map((r) => (
                 <li key={r._id} className="px-5 py-4">
                   <div className="flex items-baseline justify-between gap-3">
@@ -168,7 +168,7 @@ export default function Dashboard({ email, onLogout }) {
                 </li>
               )}
             </ul>
-            <div className="hidden overflow-x-auto md:block">
+            <div className="hidden overflow-x-auto lg:block">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="text-xs uppercase tracking-[0.15em] text-white/50">
                   <tr>
@@ -182,7 +182,7 @@ export default function Dashboard({ email, onLogout }) {
                   {list.items.map((r) => (
                     <tr key={r._id} className="border-t border-white/5 transition hover:bg-white/[0.04]">
                       <td className="px-5 py-4 font-bold">{r.name}</td>
-                      <td className="px-5 py-4 font-semibold tabular-nums text-white/80">{fmtMobile(r.mobile)}</td>
+                      <td className="whitespace-nowrap px-5 py-4 font-semibold tabular-nums text-white/80">{fmtMobile(r.mobile)}</td>
                       <td className="px-5 py-4 font-semibold text-white/80">{r.email}</td>
                       <td className="whitespace-nowrap px-5 py-4 text-white/60">{fmtDate(r.createdAt)}</td>
                     </tr>
