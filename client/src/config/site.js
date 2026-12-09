@@ -30,7 +30,7 @@ export const VIDEO = {
 export const CONTACT = {
   instagramHandle: '@letsplaykalesh',
   instagramUrl: 'https://instagram.com/letsplaykalesh',
-  website: 'letsplaykalesh.com',
-  websiteUrl: 'https://letsplaykalesh.com',
+  madeBy: 'logicmindsbyparii.com',
+  madeByUrl: 'https://logicmindsbyparii.com',
   email: 'letsplaykalesh@gmail.com',
 };

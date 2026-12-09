@@ -16,8 +16,8 @@ export default function Footer() {
             <a className={link} href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer">{CONTACT.instagramHandle}</a>
           </li>
           <li>
-            <span className="eyebrow mb-1 block text-[0.6rem]">Website</span>
-            <a className={link} href={CONTACT.websiteUrl} target="_blank" rel="noopener noreferrer">{CONTACT.website}</a>
+            <span className="eyebrow mb-1 block text-[0.6rem]">Made by</span>
+            <a className={link} href={CONTACT.madeByUrl} target="_blank" rel="noopener noreferrer">{CONTACT.madeBy}</a>
           </li>
           <li>
             <span className="eyebrow mb-1 block text-[0.6rem]">Email</span>
