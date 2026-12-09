@@ -96,7 +96,9 @@ function Contents({ quality, shadows, onReady }) {
 
 export default function Scene({ quality, onReady }) {
   const [dpr, setDpr] = useState(quality.dpr[1]);
-  const [shadows, setShadows] = useState(quality.shadows);
+  // Shadows are decided once at startup and never toggled at runtime: switching them
+  // forces every material's shader to recompile, which shows up as a long scroll hitch.
+  const shadows = quality.shadows;
   // Only judge performance once loading + the intro are over: texture generation and
   // shader compilation cause a few slow frames at startup that are not representative.
   const [monitoring, setMonitoring] = useState(false);
@@ -124,18 +126,10 @@ export default function Scene({ quality, onReady }) {
           // drop quality below ~45 fps, restore above ~54 fps (60 Hz) / 55 fps (120 Hz+).
           bounds={(refresh) => [Math.min(45, refresh * 0.7), Math.min(55, refresh * 0.9)]}
           flipflops={6}
-          onDecline={() => {
-            setDpr(1);
-            setShadows(false);
-          }}
-          onIncline={() => {
-            setDpr(quality.dpr[1]);
-            setShadows(quality.shadows); // bring shadows back once frame rate recovers
-          }}
-          onFallback={() => {
-            setDpr(1);
-            setShadows(false);
-          }}
+          // Only the render resolution adapts — cheap to change, no shader recompiles.
+          onDecline={() => setDpr(1)}
+          onIncline={() => setDpr(quality.dpr[1])}
+          onFallback={() => setDpr(1)}
         />
       )}
       <Contents quality={quality} shadows={shadows} onReady={handleReady} />

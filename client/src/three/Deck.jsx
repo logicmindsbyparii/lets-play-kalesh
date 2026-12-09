@@ -17,6 +17,10 @@ const qFlip = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0)
 const euler = new THREE.Euler();
 const ndc = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
+const vPos = new THREE.Vector3();
+const vScale = new THREE.Vector3();
+const mCard = new THREE.Matrix4();
+const mPart = new THREE.Matrix4();
 
 function toQuat(o, q) {
   euler.set(o.rx, o.ry, o.rz);
@@ -28,8 +32,9 @@ function toQuat(o, q) {
 export default function Deck({ quality, shadows, textures, geometries }) {
   const n = quality.cards;
   const root = useRef();
-  const cards = useRef([]);
-  const hitMeshes = useRef([]);
+  const faceMeshes = useRef([]); // one InstancedMesh per face design
+  const backMesh = useRef();
+  const edgeMesh = useRef();
   const hover = useMemo(() => new Float32Array(n), [n]);
   const st = useRef({ t: sceneT(), time: 0, hovered: -1, frame: 0 });
   const size = useThree((s) => s.size);
@@ -45,6 +50,18 @@ export default function Deck({ quality, shadows, textures, geometries }) {
     const edge = new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.6 });
     return { faces, back, edge };
   }, [textures]);
+
+  const FACES = materials.faces.length;
+  // Card i uses face design (i % FACES) and is instance floor(i / FACES) of that mesh.
+  const faceCounts = useMemo(
+    () => Array.from({ length: FACES }, (_, k) => Math.ceil((n - k) / FACES)),
+    [n, FACES]
+  );
+  const zOff = CARD_DEPTH / 2 + 0.0006;
+  const offsets = useMemo(() => ({
+    front: new THREE.Matrix4().makeTranslation(0, 0, zOff),
+    back: new THREE.Matrix4().makeTranslation(0, 0, -zOff).multiply(new THREE.Matrix4().makeRotationY(Math.PI)),
+  }), [zOff]);
 
   useEffect(() => () => {
     materials.faces.forEach((m) => m.dispose());
@@ -83,8 +100,13 @@ export default function Deck({ quality, shadows, textures, geometries }) {
     if (hoverEnabled && scene.mouse.moved && !scrolling && s.frame % 3 === 0) {
       ndc.set(mx, my);
       raycaster.setFromCamera(ndc, state.camera);
-      const hit = raycaster.intersectObjects(hitMeshes.current, false)[0];
-      s.hovered = hit ? hit.object.userData.index : -1;
+      const targets = backMesh.current ? [...faceMeshes.current, backMesh.current] : faceMeshes.current;
+      const hit = raycaster.intersectObjects(targets, false)[0];
+      if (!hit || hit.instanceId === undefined) s.hovered = -1;
+      else {
+        const face = hit.object.userData.face;
+        s.hovered = face === undefined ? hit.instanceId : hit.instanceId * FACES + face;
+      }
     } else if (scrolling) {
       s.hovered = -1;
     }
@@ -92,10 +114,12 @@ export default function Deck({ quality, shadows, textures, geometries }) {
     const layoutA = LAYOUTS[a], layoutB = LAYOUTS[a + 1];
     const introP = scene.intro;
 
-    for (let i = 0; i < n; i++) {
-      const g = cards.current[i];
-      if (!g) continue;
+    const faceList = faceMeshes.current;
+    const back = backMesh.current;
+    if (!back || faceList.length < FACES) return;
+    const edge = edgeMesh.current;
 
+    for (let i = 0; i < n; i++) {
       // Staggered blend between the two neighbouring layouts.
       const fi = smoother(clamp((f - (i / n) * 0.22) / 0.78, 0, 1));
       layoutA(i, n, ctx, poseA);
@@ -136,10 +160,15 @@ export default function Deck({ quality, shadows, textures, geometries }) {
       py += h * 0.12;
       sc *= 1 + h * 0.08;
 
-      g.position.set(px, py, pz);
-      g.quaternion.copy(qA);
-      g.scale.setScalar(sc);
+      // One matrix per card, then the front/back planes are offset from it.
+      mCard.compose(vPos.set(px, py, pz), qA, vScale.setScalar(sc));
+      if (edge) edge.setMatrixAt(i, mCard);
+      back.setMatrixAt(i, mPart.multiplyMatrices(mCard, offsets.back));
+      faceList[i % FACES].setMatrixAt(Math.floor(i / FACES), mPart.multiplyMatrices(mCard, offsets.front));
     }
+    if (edge) edge.instanceMatrix.needsUpdate = true;
+    back.instanceMatrix.needsUpdate = true;
+    for (let k = 0; k < FACES; k++) faceList[k].instanceMatrix.needsUpdate = true;
 
     // Whole-scene tilt and camera drift follow the pointer.
     if (root.current) {
@@ -153,31 +182,26 @@ export default function Deck({ quality, shadows, textures, geometries }) {
     cam.lookAt(0, 0, 0);
   });
 
-  const zOff = CARD_DEPTH / 2 + 0.0006;
-  hitMeshes.current = [];
-
+  // Instanced rendering: all cards share a handful of draw calls (instead of 3 per card).
   return (
     <group ref={root}>
-      {Array.from({ length: n }, (_, i) => (
-        <group key={i} ref={(el) => { cards.current[i] = el; }}>
-          {quality.edges && <mesh geometry={geometries.edge} material={materials.edge} />}
-          <mesh
-            geometry={geometries.face}
-            material={materials.faces[i % materials.faces.length]}
-            position-z={zOff}
-            castShadow={shadows}
-            userData={{ index: i }}
-            ref={(el) => { if (el) hitMeshes.current.push(el); }}
-          />
-          <mesh
-            geometry={geometries.face}
-            material={materials.back}
-            position-z={-zOff}
-            rotation-y={Math.PI}
-            userData={{ index: i }}
-            ref={(el) => { if (el) hitMeshes.current.push(el); }}
-          />
-        </group>
+      {quality.edges && (
+        <instancedMesh ref={edgeMesh} args={[geometries.edge, materials.edge, n]} frustumCulled={false} />
+      )}
+      <instancedMesh
+        ref={backMesh}
+        args={[geometries.face, materials.back, n]}
+        frustumCulled={false}
+      />
+      {materials.faces.map((mat, k) => (
+        <instancedMesh
+          key={k}
+          ref={(el) => { faceMeshes.current[k] = el; }}
+          args={[geometries.face, mat, faceCounts[k]]}
+          frustumCulled={false}
+          castShadow={shadows}
+          userData={{ face: k }}
+        />
       ))}
     </group>
   );

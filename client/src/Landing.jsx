@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { gsap, ScrollTrigger, ScrollSmoother, useGSAP } from './lib/gsap.js';
+import { gsap, ScrollTrigger } from './lib/gsap.js';
 import { detectQuality } from './lib/device.js';
-import { lockScroll, setSmoother } from './lib/scroll.js';
+import { lockScroll } from './lib/scroll.js';
 import { scene } from './lib/sceneState.js';
 import Backdrop from './components/Backdrop.jsx';
 import Header from './components/Header.jsx';
@@ -18,26 +18,6 @@ import Footer from './sections/Footer.jsx';
 
 // The 3D scene (three.js + R3F) is code-split and loaded in parallel with the page.
 const Scene = lazy(() => import('./three/Scene.jsx'));
-
-/** Inertial smooth scrolling on desktop pointers. Must mount before any ScrollTrigger. */
-function SmoothScroll({ enabled }) {
-  useGSAP(() => {
-    if (!enabled) return;
-    const smoother = ScrollSmoother.create({
-      wrapper: '#smooth-wrapper',
-      content: '#smooth-content',
-      smooth: 0.6, // seconds of inertia: lower = more responsive
-      effects: false,
-      smoothTouch: false,
-    });
-    setSmoother(smoother);
-    return () => {
-      setSmoother(null);
-      smoother.kill();
-    };
-  });
-  return null;
-}
 
 export default function Landing() {
   const [quality] = useState(detectQuality);
@@ -65,7 +45,8 @@ export default function Landing() {
 
   return (
     <>
-      <SmoothScroll enabled={!quality.coarse && !quality.reduced} />
+      {/* Native browser scrolling: it runs off the main thread, so the page keeps scrolling
+          smoothly even while the 3D scene is busy (JS-driven smooth scroll would stutter). */}
       <Backdrop />
 
       <div className="pointer-events-none fixed inset-0 z-[1]" aria-hidden="true">

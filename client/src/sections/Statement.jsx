@@ -40,7 +40,7 @@ export default function Statement() {
           start: 'top top',
           end: mobile ? '+=200%' : '+=260%',
           pin: true,
-          scrub: true, // ScrollSmoother already smooths; extra scrub lag feels floaty
+          scrub: true, // tied 1:1 to native scroll; the 3D deck adds its own easing
           anticipatePin: 1,
           onUpdate: (self) => {
             const p = self.progress;
