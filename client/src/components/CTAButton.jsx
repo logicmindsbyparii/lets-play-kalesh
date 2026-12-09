@@ -42,7 +42,7 @@ export default function CTAButton({ children, onClick, variant = 'light', type =
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`group relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden rounded-full px-8 py-4 font-body text-sm font-black uppercase tracking-[0.22em] transition-[box-shadow,transform,opacity] duration-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70 sm:px-10 sm:text-base ${styles} ${className}`}
+      className={`group relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden rounded-full px-8 py-4 font-body text-sm font-black uppercase tracking-[0.22em] transition-[box-shadow,transform,opacity] duration-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70 whitespace-nowrap sm:px-10 sm:text-base [@media(orientation:landscape)_and_(max-height:500px)]:min-h-12 [@media(orientation:landscape)_and_(max-height:500px)]:px-7 [@media(orientation:landscape)_and_(max-height:500px)]:py-3 [@media(orientation:landscape)_and_(max-height:500px)]:text-sm ${styles} ${className}`}
       {...rest}
     >
       <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-sweep" aria-hidden="true" />

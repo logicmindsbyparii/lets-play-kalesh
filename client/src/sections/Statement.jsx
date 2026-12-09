@@ -70,20 +70,20 @@ export default function Statement() {
 
   return (
     <section id="statement" ref={ref} className="relative h-[100svh] overflow-hidden section-pad" aria-labelledby="statement-title">
-      <div className="mx-auto flex h-full max-w-7xl items-end pb-[9svh] landscape:items-center landscape:pb-0">
+      <div className="mx-auto flex h-full max-w-7xl items-end pb-[9svh] landscape:items-center landscape:pb-0 [@media(orientation:landscape)_and_(max-height:500px)]:pt-16">
         <div className="w-full text-center landscape:w-[48%] landscape:text-left">
-          <p className="eyebrow mb-6">The deck</p>
-          <h2 id="statement-title" className="font-display text-[clamp(2.7rem,7.6vw,7.25rem)] uppercase display-shadow landscape:text-[clamp(2.4rem,6.4vw,7.25rem)]">
+          <p className="eyebrow mb-6 [@media(orientation:landscape)_and_(max-height:500px)]:mb-2">The deck</p>
+          <h2 id="statement-title" className="font-display text-[clamp(2.7rem,7.6vw,7.25rem)] uppercase display-shadow landscape:text-[clamp(1.6rem,min(6.4vw,11svh),7.25rem)]">
             <span data-line="1" className={line}>
               <span ref={countRef} className="tabular-nums">55</span> cards.
             </span>
             <span data-line="2" className={line}>One deck.</span>
             <span data-line="3" className={line}>Endless Kalesh.</span>
           </h2>
-          <p data-sub className="mt-6 text-lg font-bold text-white/85 sm:text-2xl">
+          <p data-sub className="mt-6 [@media(orientation:landscape)_and_(max-height:500px)]:mt-2 text-lg font-bold text-white/85 sm:text-2xl">
             No two games are ever the same.
           </p>
-          <div className="mx-auto mt-8 flex max-w-xs gap-2 landscape:mx-0" aria-hidden="true">
+          <div className="mx-auto mt-8 [@media(orientation:landscape)_and_(max-height:500px)]:mt-4 flex max-w-xs gap-2 landscape:mx-0" aria-hidden="true">
             {[1, 2, 3].map((i) => (
               <span key={i} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/15">
                 <span data-bar={i} className="block h-full rounded-full bg-kred" />

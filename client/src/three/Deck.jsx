@@ -101,6 +101,9 @@ export default function Deck({ quality, shadows, textures, geometries }) {
       ndc.set(mx, my);
       raycaster.setFromCamera(ndc, state.camera);
       const targets = backMesh.current ? [...faceMeshes.current, backMesh.current] : faceMeshes.current;
+      // InstancedMesh caches its bounding sphere on first raycast; the cards move every
+      // frame, so a stale sphere makes every later ray miss. Recompute (cheap: n matrices).
+      for (const m of targets) m.computeBoundingSphere();
       const hit = raycaster.intersectObjects(targets, false)[0];
       if (!hit || hit.instanceId === undefined) s.hovered = -1;
       else {

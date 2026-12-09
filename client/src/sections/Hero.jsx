@@ -55,13 +55,13 @@ export default function Hero({ started }) {
 
   return (
     <section id="hero" ref={ref} className="relative flex min-h-[100svh] flex-col section-pad" aria-labelledby="hero-title">
-      <div data-hero-logo-wrap className="relative z-10 flex justify-center pt-9 sm:pt-12">
+      <div data-hero-logo-wrap className="relative z-10 flex justify-center pt-9 sm:pt-12 [@media(orientation:landscape)_and_(max-height:500px)]:pt-5">
         <div data-hero data-hero-logo>
           <Logo className="w-[clamp(150px,17vw,250px)]" textClassName="text-[clamp(2.6rem,5.5vw,4.25rem)]" />
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 items-end pb-20 landscape:items-center landscape:pb-14">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 items-end pb-20 landscape:items-center landscape:pb-14 [@media(orientation:landscape)_and_(max-height:500px)]:pb-6">
         <div
           data-hero-content
           className="mx-auto w-full max-w-xl text-center landscape:mx-0 landscape:w-[52%] landscape:max-w-none landscape:text-left"
@@ -70,15 +70,15 @@ export default function Hero({ started }) {
             id="hero-title"
             data-hero
             data-hero-title
-            className="font-display text-[clamp(2.4rem,6.4vw,6.6rem)] uppercase text-white display-shadow landscape:text-[clamp(2.2rem,5.6vw,6.6rem)]"
+            className="font-display text-[clamp(2.4rem,6.4vw,6.6rem)] uppercase text-white display-shadow landscape:text-[clamp(1.6rem,min(5.6vw,10svh),6.6rem)]"
           >
             <span className="block">Easy to learn.</span>
             <span className="block">Impossible to predict.</span>
           </h1>
-          <p data-hero data-hero-copy className="mx-auto mt-5 max-w-md text-base font-semibold text-white/85 sm:text-lg landscape:mx-0 lg:text-xl">
+          <p data-hero data-hero-copy className="mx-auto mt-5 [@media(orientation:landscape)_and_(max-height:500px)]:mt-2 max-w-md text-base font-semibold text-white/85 sm:text-lg landscape:mx-0 lg:text-xl">
             Something unexpected is coming to your game nights.
           </p>
-          <div className="mt-8 flex flex-col items-center gap-4 landscape:items-start">
+          <div className="mt-8 [@media(orientation:landscape)_and_(max-height:500px)]:mt-4 [@media(orientation:landscape)_and_(max-height:500px)]:gap-2 flex flex-col items-center gap-4 landscape:items-start">
             <div data-hero data-hero-cta>
               <CTAButton onClick={() => scrollToId('signup')}>
                 Get Early Access
