@@ -52,7 +52,7 @@ function Placeholder() {
   );
 }
 
-function Player() {
+function Player({ onPlayingChange }) {
   const ref = useRef(null);
   const [muted, setMuted] = useState(true);
 
@@ -80,6 +80,8 @@ function Player() {
         playsInline
         preload="metadata"
         controls={false}
+        onPlaying={() => onPlayingChange(true)}
+        onPause={() => onPlayingChange(false)}
       />
       <button
         type="button"
@@ -87,7 +89,7 @@ function Player() {
           setMuted((m) => !m);
           ref.current?.play().catch(() => {});
         }}
-        className="absolute bottom-4 right-4 z-20 rounded-full bg-black/60 px-4 py-2 text-[0.65rem] font-black uppercase tracking-[0.2em] text-white backdrop-blur transition hover:bg-kred sm:text-xs"
+        className="absolute bottom-3 right-3 z-20 inline-flex min-h-11 items-center rounded-full bg-black/60 px-5 text-[0.65rem] font-black uppercase tracking-[0.2em] text-white backdrop-blur transition hover:bg-kred sm:text-xs"
         aria-label={muted ? 'Unmute video' : 'Mute video'}
       >
         {muted ? 'Sound on' : 'Sound off'}
@@ -98,6 +100,8 @@ function Player() {
 
 export default function VideoTeaser() {
   const ref = useRef(null);
+  // While the real teaser plays, the title steps aside so it does not cover the video.
+  const [playing, setPlaying] = useState(false);
   useSceneSegment(ref, SEG.HERO_TO_VIDEO);
   useReveal(ref);
 
@@ -127,8 +131,12 @@ export default function VideoTeaser() {
           data-frame
           className="relative aspect-video w-full overflow-hidden rounded-3xl bg-kblack shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] ring-1 ring-white/10 will-change-transform"
         >
-          {VIDEO.src ? <Player /> : <Placeholder />}
-          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/20 to-black/40 p-6">
+          {VIDEO.src ? <Player onPlayingChange={setPlaying} /> : <Placeholder />}
+          <div
+            className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/20 to-black/40 p-6 transition-opacity duration-700 ${
+              playing ? 'opacity-0 delay-[1500ms]' : 'opacity-100'
+            }`}
+          >
             <h2
               data-reveal="chars"
               className="max-w-4xl text-center font-display text-[clamp(1.5rem,5.2vw,4.75rem)] uppercase text-white display-shadow"
