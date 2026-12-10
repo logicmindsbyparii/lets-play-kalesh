@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { gsap, ScrollTrigger } from './lib/gsap.js';
 import { detectQuality } from './lib/device.js';
 import { lockScroll } from './lib/scroll.js';
+import { useOffscreenPause } from './hooks/useOffscreenPause.js';
 import { scene } from './lib/sceneState.js';
 import Backdrop from './components/Backdrop.jsx';
 import Header from './components/Header.jsx';
@@ -25,6 +26,7 @@ export default function Landing() {
   const [fontsReady, setFontsReady] = useState(false);
   const [started, setStarted] = useState(false);
   const [loaderGone, setLoaderGone] = useState(false);
+  useOffscreenPause();
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

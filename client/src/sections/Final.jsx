@@ -27,7 +27,7 @@ export default function Final() {
 
   return (
     <section id="final" ref={ref} className="relative flex min-h-[100svh] items-center justify-center overflow-hidden section-pad py-[14vh]" aria-labelledby="final-title">
-      <div data-final-bg className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <div data-final-bg className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-[transform,opacity]" aria-hidden="true">
         <div className="h-[70vmin] w-[70vmin] rounded-full bg-[radial-gradient(circle,rgba(0,0,0,0.35),transparent_65%)]" />
       </div>
       <div className="relative mx-auto max-w-3xl text-center">

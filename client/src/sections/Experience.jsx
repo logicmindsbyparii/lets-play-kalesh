@@ -90,13 +90,13 @@ export default function Experience() {
 
         <div
           data-track
-          className="section-pad mt-10 flex flex-col gap-5 will-change-transform [perspective:1600px] lg:landscape:mt-[5svh] lg:landscape:w-max lg:landscape:flex-row lg:landscape:gap-8 lg:landscape:pr-[10vw]"
+          className="section-pad mt-10 flex flex-col gap-5 [perspective:1600px] lg:landscape:will-change-transform lg:landscape:mt-[5svh] lg:landscape:w-max lg:landscape:flex-row lg:landscape:gap-8 lg:landscape:pr-[10vw]"
         >
           {PANELS.map((p) => (
             <article
               key={p.n}
               data-panel
-              className="flex min-h-[30svh] flex-col justify-between gap-10 rounded-[2rem] border border-white/25 bg-black/45 p-7 will-change-transform sm:p-10 lg:landscape:min-h-[46svh] lg:landscape:w-[44vw] lg:landscape:gap-6 lg:landscape:p-[clamp(1.75rem,5svh,3rem)]"
+              className="flex min-h-[30svh] flex-col justify-between gap-10 rounded-[2rem] border border-white/25 bg-black/45 p-7 sm:p-10 lg:landscape:will-change-transform lg:landscape:min-h-[46svh] lg:landscape:w-[44vw] lg:landscape:gap-6 lg:landscape:p-[clamp(1.75rem,5svh,3rem)]"
             >
               <span className="eyebrow text-white">{p.n} / 03</span>
               <p className="font-display text-[clamp(2rem,4.4vw,4.4rem)] uppercase lg:landscape:text-[clamp(1.75rem,min(4.4vw,8svh),4.4rem)] display-shadow">{p.text}</p>

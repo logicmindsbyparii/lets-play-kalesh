@@ -24,7 +24,7 @@ export function useReveal(scope, { enabled = true } = {}) {
           gsap.fromTo(
             el,
             { autoAlpha: 0, y: type === 'fade' ? 28 : 0, scale: type === 'scale' ? 0.86 : 1 },
-            { autoAlpha: 1, y: 0, scale: 1, duration: 1, delay, ease: 'power3.out', scrollTrigger }
+            { autoAlpha: 1, y: 0, scale: 1, duration: 1, delay, ease: 'power3.out', clearProps: 'transform', scrollTrigger }
           );
           return;
         }
@@ -46,6 +46,10 @@ export function useReveal(scope, { enabled = true } = {}) {
               ease: 'expo.out',
               delay,
               scrollTrigger,
+              // Revealed: drop the leftover (identity) transforms. Every transformed span is a
+              // separate piece the browser re-layers on each scroll frame, which adds up on
+              // phones. The split itself stays, because the plain text sits a few px shorter.
+              onComplete: () => gsap.set(targets, { clearProps: 'transform' }),
             });
           },
         });

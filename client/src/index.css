@@ -65,11 +65,13 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.25; }
 }
+/* Grows down from the top, then shrinks into the bottom. Transform only (no animated
+   transform-origin), so the compositor runs it without main-thread work every frame. */
 @keyframes k-scroll-line {
-  0% { transform: scaleY(0); transform-origin: top; }
-  45% { transform: scaleY(1); transform-origin: top; }
-  55% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+  0% { transform: translateY(0) scaleY(0); }
+  45% { transform: translateY(0) scaleY(1); }
+  55% { transform: translateY(0) scaleY(1); }
+  100% { transform: translateY(100%) scaleY(0); }
 }
 @keyframes k-sweep {
   0% { transform: translateX(-120%) skewX(-18deg); }
@@ -90,9 +92,15 @@
 }
 
 .animate-blink { animation: k-blink 1.4s ease-in-out infinite; }
-.animate-scroll-line { animation: k-scroll-line 2.2s cubic-bezier(.7,0,.3,1) infinite; }
+.animate-scroll-line { transform-origin: top; animation: k-scroll-line 2.2s cubic-bezier(.7,0,.3,1) infinite; }
 .animate-sweep { animation: k-sweep 3.6s ease-in-out infinite; }
 .animate-glow { animation: k-glow 9s ease-in-out infinite; }
+
+/* Decorative loops pause while their section is off screen (see useOffscreenPause). */
+[data-offscreen] .animate-blink,
+[data-offscreen] .animate-scroll-line,
+[data-offscreen] .animate-sweep,
+[data-offscreen] .animate-glow { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

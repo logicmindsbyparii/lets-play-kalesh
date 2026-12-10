@@ -47,6 +47,8 @@ if (typeof window !== 'undefined') {
   window.addEventListener(
     'pointermove',
     (e) => {
+      // Mouse/pen only: a finger dragging to scroll should not swing the parallax.
+      if (e.pointerType === 'touch') return;
       scene.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
       scene.mouse.y = -((e.clientY / window.innerHeight) * 2 - 1);
       scene.mouse.moved = true;

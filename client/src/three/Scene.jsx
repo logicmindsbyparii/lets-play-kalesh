@@ -122,13 +122,12 @@ export default function Scene({ quality, onReady }) {
     >
       {monitoring && (
         <PerformanceMonitor
-          // Relative to the display's refresh rate so a 60 Hz screen can still "recover":
-          // drop quality below ~45 fps, restore above ~54 fps (60 Hz) / 55 fps (120 Hz+).
+          // Relative to the display's refresh rate: drops the resolution below ~45 fps.
           bounds={(refresh) => [Math.min(45, refresh * 0.7), Math.min(55, refresh * 0.9)]}
           flipflops={6}
-          // Only the render resolution adapts — cheap to change, no shader recompiles.
+          // Only the render resolution adapts — no shader recompiles. It only ever steps
+          // down: bouncing back up resizes the canvas again, a hitch of its own.
           onDecline={() => setDpr(1)}
-          onIncline={() => setDpr(quality.dpr[1])}
           onFallback={() => setDpr(1)}
         />
       )}
